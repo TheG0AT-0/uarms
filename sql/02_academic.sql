@@ -1,0 +1,86 @@
+USE uarms_db;
+
+CREATE TABLE IF NOT EXISTS departments (
+  department_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS programmes (
+  programme_id INT AUTO_INCREMENT PRIMARY KEY,
+  department_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  duration_years INT NOT NULL DEFAULT 4,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  CONSTRAINT fk_programmes_department FOREIGN KEY (department_id) REFERENCES departments(department_id) ON DELETE RESTRICT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS courses (
+  course_id INT AUTO_INCREMENT PRIMARY KEY,
+  department_id INT NOT NULL,
+  course_code VARCHAR(15) NOT NULL UNIQUE,
+  title VARCHAR(150) NOT NULL,
+  credits DECIMAL(3,1) NOT NULL,
+  prerequisite_id INT,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  CONSTRAINT fk_courses_department FOREIGN KEY (department_id) REFERENCES departments(department_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_courses_prerequisite FOREIGN KEY (prerequisite_id) REFERENCES courses(course_id) ON DELETE RESTRICT,
+  CHECK (credits > 0),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS programme_courses (
+  programme_id INT NOT NULL,
+  course_id INT NOT NULL,
+  is_required TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (programme_id, course_id),
+  CONSTRAINT fk_programme_courses_programme FOREIGN KEY (programme_id) REFERENCES programmes(programme_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_programme_courses_course FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS semesters (
+  semester_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  registration_open DATE,
+  registration_close DATE,
+  CHECK (end_date > start_date),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS course_offerings (
+  offering_id INT AUTO_INCREMENT PRIMARY KEY,
+  course_id INT NOT NULL,
+  semester_id INT NOT NULL,
+  faculty_id INT,
+  capacity INT NOT NULL DEFAULT 60,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  UNIQUE (course_id, semester_id),
+  INDEX idx_offerings_faculty (faculty_id),
+  CONSTRAINT fk_course_offerings_course FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_course_offerings_semester FOREIGN KEY (semester_id) REFERENCES semesters(semester_id) ON DELETE RESTRICT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS enrollments (
+  enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  offering_id INT NOT NULL,
+  status ENUM('REGISTERED','DROPPED','COMPLETED') NOT NULL DEFAULT 'REGISTERED',
+  enrolled_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (student_id, offering_id),
+  CONSTRAINT fk_enrollments_offering FOREIGN KEY (offering_id) REFERENCES course_offerings(offering_id) ON DELETE RESTRICT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+

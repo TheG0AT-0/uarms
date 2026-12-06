@@ -1,0 +1,6 @@
+# Copy to uarms_db.config next to the .exe and edit. NEVER commit uarms_db.config to GitHub.
+host=localhost
+port=3306
+database=uarms_db
+user=uarms_app
+password=ChangeMe_123

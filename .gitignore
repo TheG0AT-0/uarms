@@ -1,0 +1,14 @@
+# Passwords - never commit
+uarms_db.config
+# Visual Studio / build output
+.vs/
+Debug/
+Release/
+x64/
+*.user
+*.suo
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.log
