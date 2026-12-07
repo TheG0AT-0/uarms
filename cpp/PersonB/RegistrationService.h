@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include "../Common/IDatabase.h"
-#include "../Common/UserContext.h"
+#include "../Common/cpp\Common\UserContext.h"
 
 struct Enrollment
 {

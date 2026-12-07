@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
@@ -10,6 +11,7 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{7D2E5E7A-8B4B-4F3C-9B2E-1A4C5D6E7F80}</ProjectGuid>
@@ -18,7 +20,9 @@
     <RootNamespace>UARMS</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
+
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
@@ -26,6 +30,7 @@
     <CLRSupport>true</CLRSupport>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
@@ -33,24 +38,28 @@
     <CLRSupport>true</CLRSupport>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <!-- DEBUG CONFIGURATION -->
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonB;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <EntryPointSymbol>main</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>
+
+  <!-- RELEASE CONFIGURATION -->
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonB;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -58,6 +67,8 @@
       <EntryPointSymbol>main</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>
+
+  <!-- REFERENCES -->
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -67,8 +78,14 @@
       <HintPath>C:\Program Files (x86)\MySQL\MySQL Connector NET 8.0\MySql.Data.dll</HintPath>
     </Reference>
   </ItemGroup>
+
+  <!-- SOURCE FILES -->
   <ItemGroup>
+
     <ClCompile Include="cpp\Common\MySqlDatabase.cpp" />
+    <ClCompile Include="cpp\Common\UserContext.cpp" />
+
+    <!-- PERSON A -->
     <ClCompile Include="cpp\PersonA\AdminStaff.cpp" />
     <ClCompile Include="cpp\PersonA\AdminStaffRepository.cpp" />
     <ClCompile Include="cpp\PersonA\AuditLogger.cpp" />
@@ -82,6 +99,17 @@
     <ClCompile Include="cpp\PersonA\Student.cpp" />
     <ClCompile Include="cpp\PersonA\StudentRepository.cpp" />
     <ClCompile Include="cpp\PersonA\User.cpp" />
+
+    <!-- PERSON B -->
+    <ClCompile Include="cpp\PersonB\Department.cpp" />
+    <ClCompile Include="cpp\PersonB\Programme.cpp" />
+    <ClCompile Include="cpp\PersonB\Course.cpp" />
+    <ClCompile Include="cpp\PersonB\Semester.cpp" />
+    <ClCompile Include="cpp\PersonB\CourseOffering.cpp" />
+    <ClCompile Include="cpp\PersonB\AcademicService.cpp" />
+    <ClCompile Include="cpp\PersonB\RegistrationService.cpp" />
+
+    <!-- PERSON C -->
     <ClCompile Include="cpp\PersonC\FeePayment.cpp" />
     <ClCompile Include="cpp\PersonC\FeeService.cpp" />
     <ClCompile Include="cpp\PersonC\FeeStatementReport.cpp" />
@@ -100,12 +128,21 @@
     <ClCompile Include="cpp\PersonC\TranscriptLine.cpp" />
     <ClCompile Include="cpp\PersonC\TranscriptReport.cpp" />
     <ClCompile Include="cpp\PersonC\TranscriptService.cpp" />
-    <ClCompile Include="cpp\PersonC\UserContext.cpp" />
+
   </ItemGroup>
+
+  <!-- HEADER FILES -->
   <ItemGroup>
+
+    <!-- COMMON -->
     <ClInclude Include="cpp\Common\IDatabase.h" />
     <ClInclude Include="cpp\Common\MySqlDatabase.h" />
     <ClInclude Include="cpp\Common\UarmsException.h" />
+    <ClInclude Include="cpp\Common\RowUtil.h" />
+    <ClInclude Include="cpp\Common\Paging.h" />
+    <ClInclude Include="cpp\Common\UserContext.h" />
+
+    <!-- PERSON A -->
     <ClInclude Include="cpp\PersonA\AdminStaff.h" />
     <ClInclude Include="cpp\PersonA\AdminStaffRepository.h" />
     <ClInclude Include="cpp\PersonA\AuditLogForm.h" />
@@ -127,7 +164,38 @@
     <ClInclude Include="cpp\PersonA\TransactionManager.h" />
     <ClInclude Include="cpp\PersonA\User.h" />
     <ClInclude Include="cpp\PersonA\WinFormsHelpers.h" />
-    <ClInclude Include="cpp\PersonC\UserContext.h" />
+
+    <!-- PERSON B -->
+    <ClInclude Include="cpp\PersonB\Department.h" />
+    <ClInclude Include="cpp\PersonB\Programme.h" />
+    <ClInclude Include="cpp\PersonB\Course.h" />
+    <ClInclude Include="cpp\PersonB\Semester.h" />
+    <ClInclude Include="cpp\PersonB\CourseOffering.h" />
+    <ClInclude Include="cpp\PersonB\AcademicService.h" />
+    <ClInclude Include="cpp\PersonB\RegistrationService.h" />
+
+    <!-- PERSON C -->
+    <ClInclude Include="cpp\PersonC\FeePayment.h" />
+    <ClInclude Include="cpp\PersonC\FeeService.h" />
+    <ClInclude Include="cpp\PersonC\FeeStatementReport.h" />
+    <ClInclude Include="cpp\PersonC\FeeStructure.h" />
+    <ClInclude Include="cpp\PersonC\Grade.h" />
+    <ClInclude Include="cpp\PersonC\GradeScale.h" />
+    <ClInclude Include="cpp\PersonC\GradeScaleEntry.h" />
+    <ClInclude Include="cpp\PersonC\GradeService.h" />
+    <ClInclude Include="cpp\PersonC\GraduateRecord.h" />
+    <ClInclude Include="cpp\PersonC\GraduatingListReport.h" />
+    <ClInclude Include="cpp\PersonC\GraduationClass.h" />
+    <ClInclude Include="cpp\PersonC\GraduationService.h" />
+    <ClInclude Include="cpp\PersonC\Report.h" />
+    <ClInclude Include="cpp\PersonC\StudentLookup.h" />
+    <ClInclude Include="cpp\PersonC\Transcript.h" />
+    <ClInclude Include="cpp\PersonC\TranscriptLine.h" />
+    <ClInclude Include="cpp\PersonC\TranscriptReport.h" />
+    <ClInclude Include="cpp\PersonC\TranscriptService.h" />
+
   </ItemGroup>
+
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
 </Project>
