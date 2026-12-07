@@ -4,7 +4,7 @@
 #include "GraduateRecord.h"
 #include "GraduationClass.h"
 #include "../Common/IDatabase.h"
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 /** Manages graduation_classes (admin writes) and produces the graduating list (admin only). */
 class GraduationService

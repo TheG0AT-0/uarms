@@ -2,7 +2,7 @@
 #define UARMS_PEOPLE_USER_H
 
 #include <string>
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 namespace uarms
 {

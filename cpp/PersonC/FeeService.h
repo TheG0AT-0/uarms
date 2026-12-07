@@ -6,7 +6,7 @@
 #include "FeeStructure.h"
 #include "../Common/IDatabase.h"
 #include "Records.h"
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 /**
  * Business logic for fees. ADMIN manages fees and payments; FACULTY has no access;

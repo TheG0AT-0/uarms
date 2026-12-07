@@ -3,7 +3,7 @@
 #include <vector>
 #include "../Common/IDatabase.h"
 #include "../Common/UarmsException.h"
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "AuditLogger.h"
 #include "Config.h"
 #include "WinFormsHelpers.h"

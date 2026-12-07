@@ -5,7 +5,7 @@
 #include "GradeScale.h"
 #include "../Common/IDatabase.h"
 #include "Records.h"
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 /**
  * Business logic for grades. Every method checks the user's role first, then talks to the

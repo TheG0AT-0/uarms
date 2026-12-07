@@ -5,7 +5,7 @@
 #include <string>
 
 #include "../Common/IDatabase.h"
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "AuditLogger.h"
 #include "User.h"
 

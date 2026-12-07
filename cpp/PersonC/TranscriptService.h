@@ -3,7 +3,7 @@
 #include "../Common/IDatabase.h"
 #include "Transcript.h"
 #include "TranscriptReport.h"
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 /** Loads transcripts. ADMIN may build any student's; a STUDENT only their own; FACULTY none. */
 class TranscriptService

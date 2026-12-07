@@ -2,7 +2,7 @@
 #pragma once
 #include "../Common/IDatabase.h"
 #include "Records.h"
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 
 /** Reads basic student details (number, name, programme) from the database. */
 class StudentLookup

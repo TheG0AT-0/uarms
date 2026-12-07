@@ -2,7 +2,7 @@
 // MyProfileForm.h - Self-service profile view/update and password change for Student & Faculty.
 #include "../Common/IDatabase.h"
 #include "../Common/UarmsException.h"
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "AuditLogger.h"
 #include "AuthService.h"
 #include "FacultyRepository.h"

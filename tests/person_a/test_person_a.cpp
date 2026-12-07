@@ -22,7 +22,7 @@
 #include "../../cpp/PersonA/StudentRepository.h"
 #include "../../cpp/PersonA/TransactionManager.h"
 #include "../../cpp/PersonA/User.h"
-#include "../../cpp/PersonC/cpp\Common\UserContext.h"
+#include "../../cpp/Common/UserContext.h"
 
 using namespace uarms;
 using namespace uarms::people;

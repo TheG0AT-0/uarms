@@ -1,4 +1,4 @@
-#include "cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "../Common/UarmsException.h"
 
 UserContext::UserContext(long userId, Role role, long studentId, long facultyId)

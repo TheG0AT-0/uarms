@@ -1,7 +1,7 @@
 #pragma once
 // MainForm.h - Role-routed main menu window. Only exposes screens allowed for UserContext::role().
 #include "../Common/IDatabase.h"
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "AuditLogForm.h"
 #include "MyProfileForm.h"
 #include "PeopleAdminForm.h"

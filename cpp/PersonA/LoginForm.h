@@ -3,7 +3,7 @@
 #include <optional>
 #include "../Common/IDatabase.h"
 #include "../Common/UarmsException.h"
-#include "../Common/cpp\Common\UserContext.h"
+#include "../Common/UserContext.h"
 #include "AuditLogger.h"
 #include "AuthService.h"
 #include "WinFormsHelpers.h"
