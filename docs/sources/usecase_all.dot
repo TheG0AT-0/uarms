@@ -1,0 +1,88 @@
+digraph UC { rankdir=LR; newrank=true; splines=polyline; nodesep=0.28; ranksep=1.6; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=8, color="#555555", arrowhead=none];
+
+labelloc=t; label="Use case diagram - UARMS overview (merged draft)
+Admin edges grey, Faculty edges blue, Student edges brown"; fontsize=14;
+"Admin" [shape=none, image="actor.png", label="Admin", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+"Faculty" [shape=none, image="actor.png", label="Faculty", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+"Student" [shape=none, image="actor.png", label="Student", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+subgraph cluster_A { label="Module 1: People and Access"; style=rounded; color="#1F5FA8"; fontsize=11; fontcolor="#1F5FA8";
+"login" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Log In"];
+"profile" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="View / Update\nOwn Profile"];
+"pwd" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Change Own\nPassword"];
+"capS" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Capture Student\n(Admission form)"];
+"capF" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Capture Faculty /\nAdmin Staff"];
+"crud" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Search, View, Edit\nand Remove People"];
+"reset" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Reset Password /\nUnlock Account"];
+"audit" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="View Audit Log"];
+"acct" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Create Login\nAccount"];
+}
+subgraph cluster_B { label="Module 2: Academic Structure"; style=rounded; color="#2E7D4F"; fontsize=11; fontcolor="#2E7D4F";
+"dept" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="Manage Departments,\nProgrammes, Courses"];
+"sem" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="Manage Semesters\nand Offerings"];
+"reg" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="Register for\nCourses"];
+"drop" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="Drop a Course"];
+"myreg" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="View My\nRegistrations"];
+"cls" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="View Class List"];
+"rules" [shape=ellipse, style=filled, fillcolor="#DDEFE3", color="#2E7D4F", label="Check Registration\nRules"];
+}
+subgraph cluster_C { label="Module 3: Assessment, Fees, Reports"; style=rounded; color="#B35A00"; fontsize=11; fontcolor="#B35A00";
+"grade" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Assign / Edit Grades"];
+"lock" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Lock Grades"];
+"mygr" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="View My Grades"];
+"fees" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Manage Fees\nand Payments"];
+"myfee" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="View My Fee\nStatement"];
+"trans" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Generate / View\nTranscript"];
+"grad" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Generate Graduating\nList"];
+"sheet" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Class Grade Sheet"];
+"owing" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Outstanding\nFees Report"];
+"hist" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Log Grade Change"];
+"gpa" [shape=ellipse, style=filled, fillcolor="#FBE8D2", color="#B35A00", label="Calculate GPA"];
+}
+{rank=same; "login" "profile" "pwd" "capS" "capF" "crud" "reset" "audit" "acct"}
+{rank=same; "dept" "sem" "reg" "drop" "myreg" "cls" "rules"}
+{rank=same; "grade" "lock" "mygr" "fees" "myfee" "trans" "grad" "sheet" "owing" "hist" "gpa"}
+"login" -> "dept" [style=invis, weight=20]; "dept" -> "grade" [style=invis, weight=20];
+"Admin" -> "login" [color="#999999"];
+"Admin" -> "profile" [color="#999999"];
+"Admin" -> "pwd" [color="#999999"];
+"Admin" -> "capS" [color="#999999"];
+"Admin" -> "capF" [color="#999999"];
+"Admin" -> "crud" [color="#999999"];
+"Admin" -> "reset" [color="#999999"];
+"Admin" -> "audit" [color="#999999"];
+"Admin" -> "dept" [color="#999999"];
+"Admin" -> "sem" [color="#999999"];
+"Admin" -> "reg" [color="#999999"];
+"Admin" -> "drop" [color="#999999"];
+"Admin" -> "grade" [color="#999999"];
+"Admin" -> "lock" [color="#999999"];
+"Admin" -> "fees" [color="#999999"];
+"Admin" -> "trans" [color="#999999"];
+"Admin" -> "grad" [color="#999999"];
+"Admin" -> "sheet" [color="#999999"];
+"Admin" -> "owing" [color="#999999"];
+"login" -> "Faculty" [dir=none, color="#2255aa"];
+"profile" -> "Faculty" [dir=none, color="#2255aa"];
+"pwd" -> "Faculty" [dir=none, color="#2255aa"];
+"dept" -> "Faculty" [dir=none, color="#2255aa"];
+"cls" -> "Faculty" [dir=none, color="#2255aa"];
+"grade" -> "Faculty" [dir=none, color="#2255aa"];
+"sheet" -> "Faculty" [dir=none, color="#2255aa"];
+"login" -> "Student" [dir=none, color="#aa5500"];
+"profile" -> "Student" [dir=none, color="#aa5500"];
+"pwd" -> "Student" [dir=none, color="#aa5500"];
+"dept" -> "Student" [dir=none, color="#aa5500"];
+"reg" -> "Student" [dir=none, color="#aa5500"];
+"drop" -> "Student" [dir=none, color="#aa5500"];
+"myreg" -> "Student" [dir=none, color="#aa5500"];
+"mygr" -> "Student" [dir=none, color="#aa5500"];
+"myfee" -> "Student" [dir=none, color="#aa5500"];
+"trans" -> "Student" [dir=none, color="#aa5500"];
+"capS" -> "acct" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"capF" -> "acct" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"reg" -> "rules" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"grade" -> "hist" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"trans" -> "gpa" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"grad" -> "gpa" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+{rank=min; "Admin";} {rank=max; "Faculty"; "Student";}
+}
