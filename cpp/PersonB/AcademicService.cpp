@@ -1,6 +1,6 @@
 #include "AcademicService.h"
 #include "../Common/UarmsException.h"
-#include "../PersonC/RowUtil.h"
+#include "../Common/RowUtil.h"
 #include <cmath>
 
 AcademicService::AcademicService(IDatabase& db):db_(db){}

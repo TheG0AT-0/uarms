@@ -8,7 +8,7 @@ This folder implements the Academics module against the existing UARMS schema an
 - `RegistrationService`: registration, dropping and enrollment queries.
 
 ## Dependencies / integration
-- Uses `../Common/IDatabase.h`, `../Common/UarmsException.h` and Person C's `../PersonC/UserContext.h` / `RowUtil.h`.
+- Uses `../Common/IDatabase.h`, `../Common/UarmsException.h` and Person C's `../Common/UserContext.h` / `RowUtil.h`.
 - Do not duplicate the database connection or UserContext.
 - Add every `.cpp` in this folder to the Visual Studio C++/CLI project. Ensure the project includes `cpp` as an include directory and builds the shared database source as described in `cpp/Common/README_SharedDatabase.md`.
 - Person A's login must create the shared `UserContext` and pass it to services.

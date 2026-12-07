@@ -1,6 +1,6 @@
 #include "RegistrationService.h"
 #include "../Common/UarmsException.h"
-#include "../PersonC/RowUtil.h"
+#include "../Common/RowUtil.h"
 RegistrationService::RegistrationService(IDatabase& db):db_(db){}
 Enrollment RegistrationService::fromRow(const Row&r){Enrollment e;e.id=rowutil::integer(r,"enrollment_id");e.studentId=rowutil::integer(r,"student_id");e.offeringId=rowutil::integer(r,"offering_id");e.status=rowutil::str(r,"status");e.studentNumber=rowutil::str(r,"student_number");e.studentName=rowutil::str(r,"student_name");e.courseCode=rowutil::str(r,"course_code");e.courseTitle=rowutil::str(r,"course_title");e.semesterName=rowutil::str(r,"semester_name");return e;}
 void RegistrationService::registerStudent(const UserContext&u,long student,long offering,const std::string&date){if(student<=0||offering<=0)throw ValidationException("Student ID and offering ID must be positive");if(u.isStudent()&&u.studentId()!=student)throw AuthorizationException("Students may only register themselves");if(u.isFaculty())throw AuthorizationException("Faculty cannot register students");db_.execute("CALL sp_register_student(?, ?, ?, ?)",{std::to_string(u.userId()),std::to_string(student),std::to_string(offering),date});}
