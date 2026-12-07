@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7D2E5E7A-8B4B-4F3C-9B2E-1A4C5D6E7F80}</ProjectGuid>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <Keyword>ManagedCProj</Keyword>
+    <RootNamespace>UARMS</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CLRSupport>true</CLRSupport>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CLRSupport>true</CLRSupport>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>main</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)cpp\Common;$(ProjectDir)cpp\PersonA;$(ProjectDir)cpp\PersonC;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>main</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="MySql.Data">
+      <HintPath>C:\Program Files (x86)\MySQL\MySQL Connector NET 8.0\MySql.Data.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="cpp\Common\MySqlDatabase.cpp" />
+    <ClCompile Include="cpp\PersonA\AdminStaff.cpp" />
+    <ClCompile Include="cpp\PersonA\AdminStaffRepository.cpp" />
+    <ClCompile Include="cpp\PersonA\AuditLogger.cpp" />
+    <ClCompile Include="cpp\PersonA\AuthService.cpp" />
+    <ClCompile Include="cpp\PersonA\Faculty.cpp" />
+    <ClCompile Include="cpp\PersonA\FacultyRepository.cpp" />
+    <ClCompile Include="cpp\PersonA\main.cpp" />
+    <ClCompile Include="cpp\PersonA\PasswordHasher.cpp" />
+    <ClCompile Include="cpp\PersonA\Person.cpp" />
+    <ClCompile Include="cpp\PersonA\Sha256.cpp" />
+    <ClCompile Include="cpp\PersonA\Student.cpp" />
+    <ClCompile Include="cpp\PersonA\StudentRepository.cpp" />
+    <ClCompile Include="cpp\PersonA\User.cpp" />
+    <ClCompile Include="cpp\PersonC\FeePayment.cpp" />
+    <ClCompile Include="cpp\PersonC\FeeService.cpp" />
+    <ClCompile Include="cpp\PersonC\FeeStatementReport.cpp" />
+    <ClCompile Include="cpp\PersonC\FeeStructure.cpp" />
+    <ClCompile Include="cpp\PersonC\Grade.cpp" />
+    <ClCompile Include="cpp\PersonC\GradeScale.cpp" />
+    <ClCompile Include="cpp\PersonC\GradeScaleEntry.cpp" />
+    <ClCompile Include="cpp\PersonC\GradeService.cpp" />
+    <ClCompile Include="cpp\PersonC\GraduateRecord.cpp" />
+    <ClCompile Include="cpp\PersonC\GraduatingListReport.cpp" />
+    <ClCompile Include="cpp\PersonC\GraduationClass.cpp" />
+    <ClCompile Include="cpp\PersonC\GraduationService.cpp" />
+    <ClCompile Include="cpp\PersonC\Report.cpp" />
+    <ClCompile Include="cpp\PersonC\StudentLookup.cpp" />
+    <ClCompile Include="cpp\PersonC\Transcript.cpp" />
+    <ClCompile Include="cpp\PersonC\TranscriptLine.cpp" />
+    <ClCompile Include="cpp\PersonC\TranscriptReport.cpp" />
+    <ClCompile Include="cpp\PersonC\TranscriptService.cpp" />
+    <ClCompile Include="cpp\PersonC\UserContext.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="cpp\Common\IDatabase.h" />
+    <ClInclude Include="cpp\Common\MySqlDatabase.h" />
+    <ClInclude Include="cpp\Common\UarmsException.h" />
+    <ClInclude Include="cpp\PersonA\AdminStaff.h" />
+    <ClInclude Include="cpp\PersonA\AdminStaffRepository.h" />
+    <ClInclude Include="cpp\PersonA\AuditLogForm.h" />
+    <ClInclude Include="cpp\PersonA\AuditLogger.h" />
+    <ClInclude Include="cpp\PersonA\AuthService.h" />
+    <ClInclude Include="cpp\PersonA\Config.h" />
+    <ClInclude Include="cpp\PersonA\Faculty.h" />
+    <ClInclude Include="cpp\PersonA\FacultyRepository.h" />
+    <ClInclude Include="cpp\PersonA\LoginForm.h" />
+    <ClInclude Include="cpp\PersonA\MainForm.h" />
+    <ClInclude Include="cpp\PersonA\MyProfileForm.h" />
+    <ClInclude Include="cpp\PersonA\PasswordHasher.h" />
+    <ClInclude Include="cpp\PersonA\PeopleAdminForm.h" />
+    <ClInclude Include="cpp\PersonA\Person.h" />
+    <ClInclude Include="cpp\PersonA\Sha256.h" />
+    <ClInclude Include="cpp\PersonA\SqlHelpers.h" />
+    <ClInclude Include="cpp\PersonA\Student.h" />
+    <ClInclude Include="cpp\PersonA\StudentRepository.h" />
+    <ClInclude Include="cpp\PersonA\TransactionManager.h" />
+    <ClInclude Include="cpp\PersonA\User.h" />
+    <ClInclude Include="cpp\PersonA\WinFormsHelpers.h" />
+    <ClInclude Include="cpp\PersonC\UserContext.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

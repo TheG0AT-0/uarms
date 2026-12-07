@@ -1,0 +1,41 @@
+digraph UC { rankdir=LR; nodesep=0.28; ranksep=1.6; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=8, color="#555555", arrowhead=none];
+
+labelloc=t; label="Use case diagram - Module 1: People and Access (Person A)"; fontsize=14;
+"Admin" [shape=none, image="actor.png", label="Admin", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+"Faculty" [shape=none, image="actor.png", label="Faculty", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+"Student" [shape=none, image="actor.png", label="Student", labelloc=b, imagescale=false, fixedsize=true, width=0.9, height=1.5, fontsize=11];
+subgraph cluster_sys { label="UARMS system"; style=rounded; color="#777777"; fontsize=11;
+"login" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Log In"];
+"profile" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="View / Update\nOwn Profile"];
+"pwd" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Change Own\nPassword"];
+"capS" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Capture Student\n(Admission form)"];
+"capF" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Capture Faculty /\nAdmin Staff"];
+"crud" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Search, View, Edit\nand Remove People"];
+"reset" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Reset Password /\nUnlock Account"];
+"audit" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="View Audit Log"];
+"acct" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Create Login\nAccount"];
+"rec" [shape=ellipse, style=filled, fillcolor="#DCE9F7", color="#1F5FA8", label="Record Audit\nEntry"];
+}
+"Admin" -> "login";
+"Admin" -> "profile";
+"Admin" -> "pwd";
+"Admin" -> "capS";
+"Admin" -> "capF";
+"Admin" -> "crud";
+"Admin" -> "reset";
+"Admin" -> "audit";
+"login" -> "Faculty" [dir=none];
+"profile" -> "Faculty" [dir=none];
+"pwd" -> "Faculty" [dir=none];
+"login" -> "Student" [dir=none];
+"profile" -> "Student" [dir=none];
+"pwd" -> "Student" [dir=none];
+"capS" -> "acct" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"capF" -> "acct" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"capS" -> "rec" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"capF" -> "rec" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"crud" -> "rec" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"reset" -> "rec" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+"login" -> "rec" [style=dashed, arrowhead=vee, label="«include»", fontcolor="#333333"];
+{rank=min; "Admin";} {rank=max; "Faculty"; "Student";}
+}
