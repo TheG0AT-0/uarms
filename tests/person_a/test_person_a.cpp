@@ -22,32 +22,28 @@
 #include "../../cpp/PersonA/StudentRepository.h"
 #include "../../cpp/PersonA/TransactionManager.h"
 #include "../../cpp/PersonA/User.h"
-#include "../../cpp/Common/UserContext.h"
+#include "../../cpp/PersonC/UserContext.h"
 
 using namespace uarms;
 using namespace uarms::people;
 
 static int g_failures = 0;
 static int g_checks = 0;
-#define CHECK(cond)                                                       \
-    do                                                                    \
-    {                                                                     \
-        ++g_checks;                                                       \
-        if (!(cond))                                                      \
-        {                                                                 \
-            std::cerr << "  FAIL  " #cond " (line " << __LINE__ << ")\n"; \
-            ++g_failures;                                                 \
-        }                                                                 \
+#define CHECK(cond)                                                                         \
+    do {                                                                                    \
+        ++g_checks;                                                                         \
+        if (!(cond)) {                                                                      \
+            std::cerr << "  FAIL  " #cond " (line " << __LINE__ << ")\n";                   \
+            ++g_failures;                                                                   \
+        }                                                                                   \
     } while (0)
 
-struct RecordedCall
-{
+struct RecordedCall {
     std::string sql;
     std::vector<std::string> params;
 };
 
-class MockDatabase : public IDatabase
-{
+class MockDatabase : public IDatabase {
 public:
     std::vector<RecordedCall> calls;
     std::vector<std::vector<Row>> queryQueue;
@@ -55,21 +51,17 @@ public:
     unsigned long long nextInsertId = 1;
     bool throwOnNextExecute = false;
 
-    std::vector<Row> query(const std::string &sql, const std::vector<std::string> &params = {}) override
-    {
+    std::vector<Row> query(const std::string& sql, const std::vector<std::string>& params = {}) override {
         calls.push_back({sql, params});
-        if (queryQueue.empty())
-            return {};
+        if (queryQueue.empty()) return {};
         auto r = std::move(queryQueue.front());
         queryQueue.erase(queryQueue.begin());
         return r;
     }
 
-    unsigned long long execute(const std::string &sql, const std::vector<std::string> &params = {}) override
-    {
+    unsigned long long execute(const std::string& sql, const std::vector<std::string>& params = {}) override {
         calls.push_back({sql, params});
-        if (throwOnNextExecute)
-        {
+        if (throwOnNextExecute) {
             throwOnNextExecute = false;
             throw DatabaseException("Simulated DB error");
         }
@@ -78,16 +70,14 @@ public:
 
     unsigned long long lastInsertId() override { return nextInsertId; }
 
-    void clear()
-    {
+    void clear() {
         calls.clear();
         queryQueue.clear();
         throwOnNextExecute = false;
     }
 };
 
-static void testPolymorphismAndValidation()
-{
+static void testPolymorphismAndValidation() {
     std::cout << "1. Polymorphism & Validation\n";
     Student s;
     s.setFirstName("Ama");
@@ -109,42 +99,26 @@ static void testPolymorphismAndValidation()
     a.setEmail("efua.owusu@ashesi.edu.gh");
     a.setJobTitle("Registrar");
 
-    std::vector<const Person *> people = {&s, &f, &a};
+    std::vector<const Person*> people = {&s, &f, &a};
     CHECK(people[0]->getRole() == "STUDENT");
     CHECK(people[1]->getRole() == "FACULTY");
     CHECK(people[2]->getRole() == "ADMIN");
     CHECK(people[0]->getFullName() == "Ama K Mensah");
 
     std::ostringstream oss;
-    for (const Person *p : people)
-        p->displayProfile(oss);
+    for (const Person* p : people) p->displayProfile(oss);
     CHECK(oss.str().find("Senior Lecturer") != std::string::npos);
     CHECK(oss.str().find("Registrar") != std::string::npos);
 
     bool threw = false;
-    try
-    {
-        s.setEmail("not-an-email");
-    }
-    catch (const std::invalid_argument &)
-    {
-        threw = true;
-    }
+    try { s.setEmail("not-an-email"); } catch (const std::invalid_argument&) { threw = true; }
     CHECK(threw);
     threw = false;
-    try
-    {
-        s.setStatus("EXPELLED");
-    }
-    catch (const std::invalid_argument &)
-    {
-        threw = true;
-    }
+    try { s.setStatus("EXPELLED"); } catch (const std::invalid_argument&) { threw = true; }
     CHECK(threw);
 }
 
-static void testPasswordHashing()
-{
+static void testPasswordHashing() {
     std::cout << "2. PasswordHasher & Sha256\n";
     std::string h1 = PasswordHasher::hash("Admin@123");
     std::string h2 = PasswordHasher::hash("Admin@123");
@@ -162,8 +136,7 @@ static void testPasswordHashing()
     CHECK(PasswordHasher::isAcceptable(tmp, reason));
 }
 
-static void testAuthAndUserContext()
-{
+static void testAuthAndUserContext() {
     std::cout << "3. AuthService, Lockout & UserContext\n";
     MockDatabase db;
     AuditLogger audit(db);
@@ -181,13 +154,15 @@ static void testAuthAndUserContext()
 
     // Successful student login -> UserContext
     db.clear();
-    db.queryQueue.push_back({{{"user_id", "42"},
-                              {"password_hash", hash},
-                              {"role", "STUDENT"},
-                              {"person_id", "105"},
-                              {"is_active", "1"},
-                              {"failed_attempts", "0"},
-                              {"is_locked", "0"}}});
+    db.queryQueue.push_back({{
+        {"user_id", "42"},
+        {"password_hash", hash},
+        {"role", "STUDENT"},
+        {"person_id", "105"},
+        {"is_active", "1"},
+        {"failed_attempts", "0"},
+        {"is_locked", "0"}
+    }});
     auto ctx = auth.loginContext("202300105", "Test@1234", msg);
     CHECK(ctx.has_value());
     CHECK(ctx->userId() == 42);
@@ -196,38 +171,35 @@ static void testAuthAndUserContext()
     CHECK(ctx->facultyId() == 0);
 
     bool authThrew = false;
-    try
-    {
-        ctx->requireAdmin("delete student");
-    }
-    catch (const AuthorizationException &)
-    {
-        authThrew = true;
-    }
+    try { ctx->requireAdmin("delete student"); } catch (const AuthorizationException&) { authThrew = true; }
     CHECK(authThrew);
 
     // Lockout on 5th failed attempt
     db.clear();
-    db.queryQueue.push_back({{{"user_id", "7"},
-                              {"password_hash", hash},
-                              {"role", "FACULTY"},
-                              {"person_id", "7"},
-                              {"is_active", "1"},
-                              {"failed_attempts", "4"},
-                              {"is_locked", "0"}}});
+    db.queryQueue.push_back({{
+        {"user_id", "7"},
+        {"password_hash", hash},
+        {"role", "FACULTY"},
+        {"person_id", "7"},
+        {"is_active", "1"},
+        {"failed_attempts", "4"},
+        {"is_locked", "0"}
+    }});
     CHECK(!auth.login("f0007", "bad", msg).has_value());
     CHECK(msg.find("locked") != std::string::npos);
     CHECK(db.calls[1].sql.find("DATE_ADD(NOW(), INTERVAL CAST(? AS SIGNED) MINUTE)") != std::string::npos);
 
     // Locked account rejects even correct password
     db.clear();
-    db.queryQueue.push_back({{{"user_id", "7"},
-                              {"password_hash", hash},
-                              {"role", "FACULTY"},
-                              {"person_id", "7"},
-                              {"is_active", "1"},
-                              {"failed_attempts", "0"},
-                              {"is_locked", "1"}}});
+    db.queryQueue.push_back({{
+        {"user_id", "7"},
+        {"password_hash", hash},
+        {"role", "FACULTY"},
+        {"person_id", "7"},
+        {"is_active", "1"},
+        {"failed_attempts", "0"},
+        {"is_locked", "1"}
+    }});
     CHECK(!auth.login("f0007", "Test@1234", msg).has_value());
     CHECK(msg.find("locked") != std::string::npos);
 
@@ -238,8 +210,7 @@ static void testAuthAndUserContext()
     CHECK(db.calls[0].sql.find("is_active = 1") != std::string::npos);
 }
 
-static void testTransactionsAndAuditResilience()
-{
+static void testTransactionsAndAuditResilience() {
     std::cout << "4. TransactionManager & AuditLogger Resilience\n";
     MockDatabase db;
     TransactionManager tx(db);
@@ -274,8 +245,7 @@ static void testTransactionsAndAuditResilience()
     CHECK(db.calls.size() == 1);
 }
 
-static void testRepositories()
-{
+static void testRepositories() {
     std::cout << "5. Student, Faculty & AdminStaff Repositories\n";
     MockDatabase db;
 
@@ -296,7 +266,15 @@ static void testRepositories()
     // StudentRepository::search pagination
     db.clear();
     db.queryQueue.push_back({{{"cnt", "45"}}});
-    db.queryQueue.push_back({{{"student_id", "123"}, {"student_number", "202600123"}, {"first_name", "Kofi"}, {"middle_name", ""}, {"last_name", "Asare"}, {"date_of_birth", ""}, {"gender", ""}, {"email", "kofi.asare@ashesi.edu.gh"}, {"phone", ""}, {"address", ""}, {"nationality", ""}, {"emergency_contact_name", ""}, {"emergency_contact_phone", ""}, {"programme_id", ""}, {"admission_date", ""}, {"previous_school", ""}, {"status", "ACTIVE"}, {"is_active", "1"}}});
+    db.queryQueue.push_back({{
+        {"student_id", "123"}, {"student_number", "202600123"},
+        {"first_name", "Kofi"}, {"middle_name", ""}, {"last_name", "Asare"},
+        {"date_of_birth", ""}, {"gender", ""}, {"email", "kofi.asare@ashesi.edu.gh"},
+        {"phone", ""}, {"address", ""}, {"nationality", ""},
+        {"emergency_contact_name", ""}, {"emergency_contact_phone", ""},
+        {"programme_id", ""}, {"admission_date", ""}, {"previous_school", ""},
+        {"status", "ACTIVE"}, {"is_active", "1"}
+    }});
     int total = 0;
     auto found = sRepo.search("Asare", 2, total);
     CHECK(total == 45);
@@ -318,15 +296,22 @@ static void testRepositories()
     // AdminStaffRepository::findById
     db.clear();
     AdminStaffRepository aRepo(db);
-    db.queryQueue.push_back({{{"admin_id", "1"}, {"staff_number", "A0001"}, {"first_name", "Efua"}, {"middle_name", ""}, {"last_name", "Owusu"}, {"date_of_birth", ""}, {"gender", ""}, {"email", "efua@ashesi.edu.gh"}, {"phone", ""}, {"address", ""}, {"nationality", ""}, {"emergency_contact_name", ""}, {"emergency_contact_phone", ""}, {"job_title", "Registrar"}, {"office", "Admin 101"}, {"hire_date", ""}, {"is_active", "1"}}});
+    db.queryQueue.push_back({{
+        {"admin_id", "1"}, {"staff_number", "A0001"},
+        {"first_name", "Efua"}, {"middle_name", ""}, {"last_name", "Owusu"},
+        {"date_of_birth", ""}, {"gender", ""}, {"email", "efua@ashesi.edu.gh"},
+        {"phone", ""}, {"address", ""}, {"nationality", ""},
+        {"emergency_contact_name", ""}, {"emergency_contact_phone", ""},
+        {"job_title", "Registrar"}, {"office", "Admin 101"}, {"hire_date", ""},
+        {"is_active", "1"}
+    }});
     auto adm = aRepo.findById(1);
     CHECK(adm.has_value());
     CHECK(adm->getIdentifier() == "A0001");
     CHECK(adm->getJobTitle() == "Registrar");
 }
 
-int main()
-{
+int main() {
     testPolymorphismAndValidation();
     testPasswordHashing();
     testAuthAndUserContext();
