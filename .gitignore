@@ -2,6 +2,8 @@
 uarms_db.config
 # Visual Studio / build output
 .vs/
+build/
+out/
 Debug/
 Release/
 x64/
